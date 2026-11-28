@@ -1,4 +1,4 @@
-﻿import sys
+import sys
 import os
 import httpx
 import json
@@ -54,13 +54,13 @@ unrelated = [
 MODEL = os.environ.get("EMBED_MODEL", "hash-bow-768")
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 
-def embed(text):
+def embed(text, prefix="search_query: "):
     if MODEL == "nomic-embed-text":
         response = httpx.post(
             OLLAMA_URL + "/api/embed",
             json={
                 "model": MODEL,
-                "input": "search_query: " + text
+                "input": prefix + text
             },
             timeout=120
         )
@@ -73,6 +73,41 @@ def cosine(a, b):
         math.sqrt(sum(x*x for x in a)) *
         math.sqrt(sum(y*y for y in b))
     )
+
+
+def benchmark_chunks():
+    chunks = []
+    seen = set()
+
+    for line in (HERE.parent / "traces/nomic-live.jsonl").read_text(
+        encoding="utf-8-sig"
+    ).splitlines():
+        record = json.loads(line)
+
+        for chunk in record.get("context", []):
+            text = chunk.get("text", "")
+
+            if text and text not in seen:
+                seen.add(text)
+                chunks.append(text)
+
+            if len(chunks) >= 15:
+                break
+
+        if len(chunks) >= 15:
+            break
+
+    if len(chunks) < 15:
+        raise RuntimeError("Not enough document chunks")
+
+    timings = []
+
+    for text in chunks:
+        start = time.perf_counter()
+        embed(text, prefix="search_document: ")
+        timings.append((time.perf_counter() - start) * 1000)
+
+    return statistics.mean(timings)
 
 def evaluate():
     positive = []
@@ -108,6 +143,8 @@ def evaluate():
 
     return {
         "model": MODEL,
+        "document_chunks_tested": 15,
+        "mean_embedding_ms_per_chunk": benchmark_chunks(),
         "paraphrase_pairs": len(positive),
         "unrelated_pairs": len(negative),
         "mean_paraphrase_similarity": pos,
@@ -123,6 +160,7 @@ first = evaluate()
 second = evaluate()
 
 keys = [
+    "mean_embedding_ms_per_chunk",
     "mean_paraphrase_similarity",
     "mean_unrelated_similarity",
     "separation_gap",
