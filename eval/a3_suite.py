@@ -1,4 +1,4 @@
-﻿import os
+import os
 import json
 import math
 import time
@@ -134,6 +134,9 @@ checkpoint_path.write_text(
 )
 
 print("BASELINE SAVED:", checkpoint_path, flush=True)
+if os.environ.get("EVAL_SINGLE") == "1":
+    print(json.dumps(first["metrics"], indent=2), flush=True)
+    raise SystemExit(0)
 print(json.dumps(first["metrics"], indent=2), flush=True)
 
 print("RUN 2: REPEATABILITY")
