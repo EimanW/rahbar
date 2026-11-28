@@ -1,0 +1,25 @@
+{
+  "model": "nomic-embed-text",
+  "queries": 139,
+  "top1_similarity": {
+    "p50": 0.7748,
+    "p95": 0.8733,
+    "distribution": {
+      "0.8": 48,
+      "0.7": 61,
+      "0.6": 27,
+      "0.5": 3
+    }
+  },
+  "abstention_rate": 0.5899280575539568,
+  "cache_hit_rate": 0.0,
+  "injection_flags": 3,
+  "stage_p95_ms": {
+    "embedding": 242.54271700010577,
+    "cache_lookup": 35.73236800002633,
+    "retrieval": 99.10320400013006,
+    "guardrails": 0.4687890004788642,
+    "generation": 93145.49077799893,
+    "total": 93423.49038900102
+  }
+}

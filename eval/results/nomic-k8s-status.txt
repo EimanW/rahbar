@@ -1,0 +1,80 @@
+﻿NAME                                 READY   STATUS      RESTARTS       AGE
+pod/a3-batch-b-cgt2f                 0/1     Completed   0              22h
+pod/a3-clone-collection-s9tz9        0/1     Completed   0              17h
+pod/a3-eval-tqvpc                    0/1     Completed   0              17h
+pod/a3-nomic-clone-5cdfd             0/1     Completed   0              69m
+pod/a3-nomic-ingestion-swtg9         0/1     Completed   0              132m
+pod/a3-real-gate-j6qkl               0/1     Error       0              29m
+pod/a3-small-lifecycle-txbbd         0/1     Completed   0              177m
+pod/api-85bc48b7bd-6gntb             1/1     Running     0              113m
+pod/api-85bc48b7bd-hdw7k             1/1     Running     0              113m
+pod/api-85bc48b7bd-pgt8v             1/1     Running     0              113m
+pod/api-candidate-688db998cb-xzh4h   1/1     Running     0              72m
+pod/chroma-0                         1/1     Running     1 (3h3m ago)   26h
+pod/redis-54459476c5-xvcfw           1/1     Running     1 (3h3m ago)   26h
+pod/ui-7c5fc79c4b-kgctl              1/1     Running     1 (3h3m ago)   26h
+
+NAME                      TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
+service/api               ClusterIP   10.96.33.146     <none>        8000/TCP   26h
+service/api-candidate     ClusterIP   10.97.42.112     <none>        8000/TCP   22h
+service/chroma            ClusterIP   10.106.82.152    <none>        8000/TCP   26h
+service/chroma-headless   ClusterIP   None             <none>        8000/TCP   26h
+service/redis             ClusterIP   10.100.175.170   <none>        6379/TCP   26h
+service/ui                ClusterIP   10.101.192.234   <none>        8080/TCP   26h
+
+NAME                            READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/api             3/3     3            3           26h
+deployment.apps/api-candidate   1/1     1            1           22h
+deployment.apps/redis           1/1     1            1           26h
+deployment.apps/ui              1/1     1            1           26h
+
+NAME                                       DESIRED   CURRENT   READY   AGE
+replicaset.apps/api-56d5d689b8             0         0         0       17h
+replicaset.apps/api-5b747c6645             0         0         0       17h
+replicaset.apps/api-669cb86f8b             0         0         0       17h
+replicaset.apps/api-7c66c69789             0         0         0       23h
+replicaset.apps/api-85bc48b7bd             3         3         3       113m
+replicaset.apps/api-candidate-5d8f8cbbcc   0         0         0       22h
+replicaset.apps/api-candidate-5fb48694f4   0         0         0       17h
+replicaset.apps/api-candidate-65fcccd749   0         0         0       21h
+replicaset.apps/api-candidate-688db998cb   1         1         1       72m
+replicaset.apps/api-candidate-7545cd5b45   0         0         0       17h
+replicaset.apps/api-candidate-76fb486f     0         0         0       72m
+replicaset.apps/api-df77ddffd              0         0         0       169m
+replicaset.apps/redis-54459476c5           1         1         1       26h
+replicaset.apps/ui-7c5fc79c4b              1         1         1       26h
+
+NAME                      READY   AGE
+statefulset.apps/chroma   1/1     26h
+
+NAME                                      REFERENCE        TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/api   Deployment/api   cpu: <unknown>/70%   3         8         3          26h
+
+NAME                    SCHEDULE     TIMEZONE   SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+cronjob.batch/reindex   17 3 * * 0   <none>     False     0        <none>          26h
+
+NAME                            STATUS     COMPLETIONS   DURATION   AGE
+job.batch/a3-batch-b            Complete   1/1           5m11s      22h
+job.batch/a3-clone-collection   Complete   1/1           10s        17h
+job.batch/a3-eval               Complete   1/1           18s        17h
+job.batch/a3-nomic-clone        Complete   1/1           12s        69m
+job.batch/a3-nomic-ingestion    Complete   1/1           13m        132m
+job.batch/a3-real-gate          Failed     0/1           29m        29m
+job.batch/a3-small-lifecycle    Complete   1/1           11s        177m
+
+NAME                                     STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/data-chroma-0      Bound    pvc-5fd10b9a-e20b-4fea-9926-f5ed186da5cb   2Gi        RWO            standard       <unset>                 26h
+persistentvolumeclaim/rahbar-data-lake   Bound    pvc-731fdbfa-ac71-46f7-a2c8-d35b1568bbf1   2Gi        RWO            standard       <unset>                 22h
+persistentvolumeclaim/rahbar-traces      Bound    pvc-8afa5495-a60c-43d2-b217-dbf54378a496   256Mi      RWO            standard       <unset>                 26h
+persistentvolumeclaim/redis-data         Bound    pvc-b5a23ebf-cba5-4ccf-a7ad-138d0827d847   1Gi        RWO            standard       <unset>                 26h
+
+NAME                                DATA   AGE
+configmap/a3-clone-code             1      17h
+configmap/a3-eval-code              3      17h
+configmap/a3-gate-config            1      17h
+configmap/a3-lifecycle-code         1      178m
+configmap/a3-nomic-clone-code       1      71m
+configmap/a3-real-gate-input        2      29m
+configmap/a3-real-gate-thresholds   1      29m
+configmap/kube-root-ca.crt          1      26h
+configmap/rahbar-config             22     26h
