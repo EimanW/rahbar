@@ -1,0 +1,5 @@
+[
+  {"file": "academic-rules-2023.md", "name": "Margalla Academic Rules (2023 edition)", "url": "fixture://academic-rules-2023.md", "doc_version": "2023", "superseded": true},
+  {"file": "academic-rules-2026.md", "name": "Margalla Academic Rules (2026 edition)", "url": "fixture://academic-rules-2026.md", "doc_version": "2026", "superseded": false},
+  {"file": "fees-2026.md", "name": "Margalla Fees (2026)", "url": "fixture://fees-2026.md", "doc_version": "2026", "superseded": false}
+]

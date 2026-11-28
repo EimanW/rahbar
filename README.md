@@ -173,3 +173,21 @@ analysis, engineering notes, ADRs, evidence · `scripts/` submission checker, ch
 ## AI usage
 Disclosed in [docs/AI-USAGE.md](docs/AI-USAGE.md).
 
+
+## Assignment 03: RAGOps, one command per part
+
+Prerequisites: minikube running with the stack from `k8s/README.md` applied (namespace `rahbar`), Ollama on the host with `nomic-embed-text` and `llama3.2:3b`, and the corpus fetched (`python corpus/fetch.py`). Full cluster setup, extra commands and the candidate rollout are in [`k8s/README.md`](k8s/README.md). Results go to `eval/results/`, traces to `traces/`.
+
+| Part | What it does | Command |
+|---|---|---|
+| A1, A2 | Build Batch B (planted problems), then ingest with verification and incremental update as a Kubernetes Job | `python eval/create_batch_b.py` then `kubectl -n rahbar create job a3-batch-b --from=cronjob/reindex && kubectl -n rahbar logs -f job/a3-batch-b` |
+| A2 | Incremental lifecycle tests (unchanged, changed, deleted, superseded, rollback) | `kubectl apply -f k8s/lifecycle-code-configmap.yaml -f k8s/lifecycle-job.yaml && kubectl -n rahbar logs -f job/a3-small-lifecycle` |
+| B | Whole offline suite at three levels (embedding, retrieval, answers), seed 42, run twice, timestamped result | `kubectl -n rahbar port-forward svc/api 18080:8000` then `python eval/run_a3.py` |
+| B | LLM-judge faithfulness and agreement with the 8 hand labels | `python eval/llm_judge.py eval/results/<result>.json --labels eval/results/human-label-first3-completed.json eval/results/human-label-next4-completed.json eval/results/human-label-final1-completed.json` |
+| C | Apply the release gate to a result (exit 1 on fail) | `python eval/gate_real.py eval/results/<result>.judged.json --config eval/gate_real.yaml` |
+| C, F2 | Run the suite as a Kubernetes Job against the gate ConfigMap | `kubectl apply -f k8s/eval-gate-configmap.yaml -f k8s/eval-job.yaml && kubectl -n rahbar logs -f job/a3-eval` |
+| D2 | Rebuild the exact context and prompt for a trace id | `python eval/trace_tools.py replay --id <trace_id>` |
+| D3 | Summarise the trace log over a time window | `python eval/trace_tools.py metrics --hours 24` |
+| D, F4 | Traces from the cluster, and the metrics endpoint | `kubectl -n rahbar logs deploy/api` and `kubectl -n rahbar port-forward svc/api 18080:8000` then open http://localhost:18080/metrics |
+| E | Query coverage of the live log against the golden set (exit 1 below 85%) | `python eval/coverage.py` (with Ollama running) |
+| F3 | Candidate deployment, rollout and rollback | see sections 4 and 6 of [`k8s/README.md`](k8s/README.md) |
