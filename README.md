@@ -184,7 +184,7 @@ Prerequisites: minikube running with the stack from `k8s/README.md` applied (nam
 | A2 | Incremental lifecycle tests (unchanged, changed, deleted, superseded, rollback) | `kubectl apply -f k8s/lifecycle-code-configmap.yaml -f k8s/lifecycle-job.yaml && kubectl -n rahbar logs -f job/a3-small-lifecycle` |
 | B | Whole offline suite at three levels (embedding, retrieval, answers), seed 42, run twice, timestamped result | `kubectl -n rahbar port-forward svc/api 18080:8000` then `python eval/run_a3.py` |
 | B | LLM-judge faithfulness and agreement with the 8 hand labels | `python eval/llm_judge.py eval/results/<result>.json --labels eval/results/human-label-first3-completed.json eval/results/human-label-next4-completed.json eval/results/human-label-final1-completed.json` |
-| C | Apply the release gate to a result (exit 1 on fail) | `python eval/gate.py eval/results/<result>.judged.json --config eval/gate.yaml` |
+| C | Apply the release gate to a result (exit 1 on fail) | `python eval/gate_real.py eval/results/<result>.judged.json --config eval/gate_real.yaml` |
 | C, F2 | Run the suite as a Kubernetes Job against the gate ConfigMap | `kubectl apply -f k8s/eval-gate-configmap.yaml -f k8s/eval-job.yaml && kubectl -n rahbar logs -f job/a3-eval` |
 | D2 | Rebuild the exact context and prompt for a trace id | `python eval/trace_tools.py replay --id <trace_id>` |
 | D3 | Summarise the trace log over a time window | `python eval/trace_tools.py metrics --hours 24` |
