@@ -98,7 +98,7 @@
                                                                       "env":  [
                                                                                   {
                                                                                       "name":  "DATA_LAKE",
-                                                                                      "value":  "/data-lake"
+                                                                                      "value":  "/data-lake/part-a-nomic"
                                                                                   },
                                                                                   {
                                                                                       "value":  "/corpus",
