@@ -13,7 +13,7 @@ random.seed(42)
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "api"))
 
-from app.hashembed import hash_embed
+from app.hashembed import hash_embed  # noqa: E402
 
 pairs = [
     ("What is the minimum CGPA?", "What minimum CGPA is required?"),

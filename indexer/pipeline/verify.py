@@ -1,8 +1,6 @@
 ﻿"""Document quality checks before chunking."""
 
 import hashlib
-import math
-from collections import Counter
 
 from .hashembed import hash_embed
 

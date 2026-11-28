@@ -1,4 +1,3 @@
-import json
 from pipeline.config import get_settings
 from pipeline.models import Chunk
 from pipeline.incremental import incremental_store
