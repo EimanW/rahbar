@@ -1,0 +1,463 @@
+{
+  "seed": 42,
+  "first": {
+    "model": "nomic-embed-text",
+    "document_chunks_tested": 15,
+    "mean_embedding_ms_per_chunk": 43.83262246847153,
+    "paraphrase_pairs": 15,
+    "unrelated_pairs": 15,
+    "mean_paraphrase_similarity": 0.9158409246223497,
+    "mean_unrelated_similarity": 0.436858134085179,
+    "separation_gap": 0.4789827905371707,
+    "mean_embedding_ms_per_text": 30.201972229406238,
+    "max_determinism_difference": 0.0,
+    "positive_details": [
+      {
+        "pair": [
+          "What is the minimum CGPA?",
+          "What minimum CGPA is required?"
+        ],
+        "cosine": 0.9599833350829249
+      },
+      {
+        "pair": [
+          "How can I freeze a semester?",
+          "How do I apply for semester freezing?"
+        ],
+        "cosine": 0.8929305452116607
+      },
+      {
+        "pair": [
+          "What is the attendance requirement?",
+          "How much attendance is required?"
+        ],
+        "cosine": 0.9167075261271791
+      },
+      {
+        "pair": [
+          "How do I withdraw a course?",
+          "What is the course withdrawal procedure?"
+        ],
+        "cosine": 0.8792013536140703
+      },
+      {
+        "pair": [
+          "What is the tuition fee?",
+          "How much tuition fee must I pay?"
+        ],
+        "cosine": 0.8715429388236003
+      },
+      {
+        "pair": [
+          "Can I repeat a failed course?",
+          "Am I allowed to repeat failed courses?"
+        ],
+        "cosine": 0.9638510494519053
+      },
+      {
+        "pair": [
+          "What is academic probation?",
+          "What does academic probation mean?"
+        ],
+        "cosine": 0.9670011678288164
+      },
+      {
+        "pair": [
+          "How long is a bachelor degree?",
+          "What is the duration of a bachelor degree?"
+        ],
+        "cosine": 0.9417989192329782
+      },
+      {
+        "pair": [
+          "What are the graduation requirements?",
+          "What requirements must I meet to graduate?"
+        ],
+        "cosine": 0.9241078115333965
+      },
+      {
+        "pair": [
+          "How are grade points calculated?",
+          "What is the grade point calculation method?"
+        ],
+        "cosine": 0.9177126823681627
+      },
+      {
+        "pair": [
+          "What is the exam cheating penalty?",
+          "What is the punishment for cheating in exams?"
+        ],
+        "cosine": 0.9242335093702454
+      },
+      {
+        "pair": [
+          "Can students use AI tools?",
+          "Are AI tools allowed for students?"
+        ],
+        "cosine": 0.9557669461632383
+      },
+      {
+        "pair": [
+          "How do I register for courses?",
+          "What is the course registration process?"
+        ],
+        "cosine": 0.8661909928376822
+      },
+      {
+        "pair": [
+          "What is the scholarship eligibility?",
+          "Who is eligible for a scholarship?"
+        ],
+        "cosine": 0.8999507098780389
+      },
+      {
+        "pair": [
+          "When are final exams held?",
+          "What is the schedule for final examinations?"
+        ],
+        "cosine": 0.8566343818113459
+      }
+    ],
+    "negative_details": [
+      {
+        "pair": [
+          "What is the minimum CGPA?",
+          "The ocean contains salt water"
+        ],
+        "cosine": 0.42940683034284327
+      },
+      {
+        "pair": [
+          "How can I freeze a semester?",
+          "Elephants live in forests"
+        ],
+        "cosine": 0.400432300897418
+      },
+      {
+        "pair": [
+          "What is the attendance requirement?",
+          "A telescope observes distant galaxies"
+        ],
+        "cosine": 0.4839471800481486
+      },
+      {
+        "pair": [
+          "How do I withdraw a course?",
+          "Chocolate melts when heated"
+        ],
+        "cosine": 0.41243151600972977
+      },
+      {
+        "pair": [
+          "What is the tuition fee?",
+          "Penguins inhabit cold regions"
+        ],
+        "cosine": 0.3975989744613706
+      },
+      {
+        "pair": [
+          "Can I repeat a failed course?",
+          "Cars require fuel to operate"
+        ],
+        "cosine": 0.45820432238301234
+      },
+      {
+        "pair": [
+          "What is academic probation?",
+          "Rain falls from clouds"
+        ],
+        "cosine": 0.4227484155393125
+      },
+      {
+        "pair": [
+          "How long is a bachelor degree?",
+          "The moon orbits Earth"
+        ],
+        "cosine": 0.47648680998976195
+      },
+      {
+        "pair": [
+          "What are the graduation requirements?",
+          "Birds build nests in trees"
+        ],
+        "cosine": 0.43103311386025434
+      },
+      {
+        "pair": [
+          "How are grade points calculated?",
+          "Bread is made using flour"
+        ],
+        "cosine": 0.4517652772270264
+      },
+      {
+        "pair": [
+          "What is the exam cheating penalty?",
+          "Volcanoes release molten rock"
+        ],
+        "cosine": 0.4150419515167542
+      },
+      {
+        "pair": [
+          "Can students use AI tools?",
+          "Guitars have strings"
+        ],
+        "cosine": 0.4556707904456424
+      },
+      {
+        "pair": [
+          "How do I register for courses?",
+          "Fish breathe through gills"
+        ],
+        "cosine": 0.43947801557062477
+      },
+      {
+        "pair": [
+          "What is the scholarship eligibility?",
+          "Mountains contain different minerals"
+        ],
+        "cosine": 0.4323838678938868
+      },
+      {
+        "pair": [
+          "When are final exams held?",
+          "Bees produce honey"
+        ],
+        "cosine": 0.4462426450918986
+      }
+    ]
+  },
+  "second": {
+    "model": "nomic-embed-text",
+    "document_chunks_tested": 15,
+    "mean_embedding_ms_per_chunk": 45.68165812330941,
+    "paraphrase_pairs": 15,
+    "unrelated_pairs": 15,
+    "mean_paraphrase_similarity": 0.9158409246223497,
+    "mean_unrelated_similarity": 0.436858134085179,
+    "separation_gap": 0.4789827905371707,
+    "mean_embedding_ms_per_text": 20.203427877277136,
+    "max_determinism_difference": 0.0,
+    "positive_details": [
+      {
+        "pair": [
+          "What is the minimum CGPA?",
+          "What minimum CGPA is required?"
+        ],
+        "cosine": 0.9599833350829249
+      },
+      {
+        "pair": [
+          "How can I freeze a semester?",
+          "How do I apply for semester freezing?"
+        ],
+        "cosine": 0.8929305452116607
+      },
+      {
+        "pair": [
+          "What is the attendance requirement?",
+          "How much attendance is required?"
+        ],
+        "cosine": 0.9167075261271791
+      },
+      {
+        "pair": [
+          "How do I withdraw a course?",
+          "What is the course withdrawal procedure?"
+        ],
+        "cosine": 0.8792013536140703
+      },
+      {
+        "pair": [
+          "What is the tuition fee?",
+          "How much tuition fee must I pay?"
+        ],
+        "cosine": 0.8715429388236003
+      },
+      {
+        "pair": [
+          "Can I repeat a failed course?",
+          "Am I allowed to repeat failed courses?"
+        ],
+        "cosine": 0.9638510494519053
+      },
+      {
+        "pair": [
+          "What is academic probation?",
+          "What does academic probation mean?"
+        ],
+        "cosine": 0.9670011678288164
+      },
+      {
+        "pair": [
+          "How long is a bachelor degree?",
+          "What is the duration of a bachelor degree?"
+        ],
+        "cosine": 0.9417989192329782
+      },
+      {
+        "pair": [
+          "What are the graduation requirements?",
+          "What requirements must I meet to graduate?"
+        ],
+        "cosine": 0.9241078115333965
+      },
+      {
+        "pair": [
+          "How are grade points calculated?",
+          "What is the grade point calculation method?"
+        ],
+        "cosine": 0.9177126823681627
+      },
+      {
+        "pair": [
+          "What is the exam cheating penalty?",
+          "What is the punishment for cheating in exams?"
+        ],
+        "cosine": 0.9242335093702454
+      },
+      {
+        "pair": [
+          "Can students use AI tools?",
+          "Are AI tools allowed for students?"
+        ],
+        "cosine": 0.9557669461632383
+      },
+      {
+        "pair": [
+          "How do I register for courses?",
+          "What is the course registration process?"
+        ],
+        "cosine": 0.8661909928376822
+      },
+      {
+        "pair": [
+          "What is the scholarship eligibility?",
+          "Who is eligible for a scholarship?"
+        ],
+        "cosine": 0.8999507098780389
+      },
+      {
+        "pair": [
+          "When are final exams held?",
+          "What is the schedule for final examinations?"
+        ],
+        "cosine": 0.8566343818113459
+      }
+    ],
+    "negative_details": [
+      {
+        "pair": [
+          "What is the minimum CGPA?",
+          "The ocean contains salt water"
+        ],
+        "cosine": 0.42940683034284327
+      },
+      {
+        "pair": [
+          "How can I freeze a semester?",
+          "Elephants live in forests"
+        ],
+        "cosine": 0.400432300897418
+      },
+      {
+        "pair": [
+          "What is the attendance requirement?",
+          "A telescope observes distant galaxies"
+        ],
+        "cosine": 0.4839471800481486
+      },
+      {
+        "pair": [
+          "How do I withdraw a course?",
+          "Chocolate melts when heated"
+        ],
+        "cosine": 0.41243151600972977
+      },
+      {
+        "pair": [
+          "What is the tuition fee?",
+          "Penguins inhabit cold regions"
+        ],
+        "cosine": 0.3975989744613706
+      },
+      {
+        "pair": [
+          "Can I repeat a failed course?",
+          "Cars require fuel to operate"
+        ],
+        "cosine": 0.45820432238301234
+      },
+      {
+        "pair": [
+          "What is academic probation?",
+          "Rain falls from clouds"
+        ],
+        "cosine": 0.4227484155393125
+      },
+      {
+        "pair": [
+          "How long is a bachelor degree?",
+          "The moon orbits Earth"
+        ],
+        "cosine": 0.47648680998976195
+      },
+      {
+        "pair": [
+          "What are the graduation requirements?",
+          "Birds build nests in trees"
+        ],
+        "cosine": 0.43103311386025434
+      },
+      {
+        "pair": [
+          "How are grade points calculated?",
+          "Bread is made using flour"
+        ],
+        "cosine": 0.4517652772270264
+      },
+      {
+        "pair": [
+          "What is the exam cheating penalty?",
+          "Volcanoes release molten rock"
+        ],
+        "cosine": 0.4150419515167542
+      },
+      {
+        "pair": [
+          "Can students use AI tools?",
+          "Guitars have strings"
+        ],
+        "cosine": 0.4556707904456424
+      },
+      {
+        "pair": [
+          "How do I register for courses?",
+          "Fish breathe through gills"
+        ],
+        "cosine": 0.43947801557062477
+      },
+      {
+        "pair": [
+          "What is the scholarship eligibility?",
+          "Mountains contain different minerals"
+        ],
+        "cosine": 0.4323838678938868
+      },
+      {
+        "pair": [
+          "When are final exams held?",
+          "Bees produce honey"
+        ],
+        "cosine": 0.4462426450918986
+      }
+    ]
+  },
+  "repeat_delta": {
+    "mean_embedding_ms_per_chunk": 1.8490356548378841,
+    "mean_paraphrase_similarity": 0.0,
+    "mean_unrelated_similarity": 0.0,
+    "separation_gap": 0.0,
+    "mean_embedding_ms_per_text": -9.998544352129102,
+    "max_determinism_difference": 0.0
+  }
+}
