@@ -66,10 +66,6 @@ def discover(corpus_dir: str) -> list[tuple[Path, str, bool]]:
 def run_pipeline(settings: IndexerSettings) -> int:
     from . import extract as extract_mod
     from .chunk import chunk, fixed_size_chunk
-    from .clean import clean
-    from .embed import embed
-    from .extract import extract
-    from .store import store
 
     documents = discover(settings.corpus_dir)
     if not documents:
