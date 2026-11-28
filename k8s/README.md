@@ -203,3 +203,35 @@ query traces. Its individual evaluation components were tested.
 
 These setup instructions describe the tested components, but a complete
 fresh-cluster installation was not independently rerun.
+
+## 11. Real-model experiments
+
+The final baseline uses:
+- Embedding model: nomic-embed-text
+- Generation model: llama3.2:3b
+- Provider: ollama-host
+- Relevance floor: 0.665
+- Chunk size: 300
+- Chunk overlap: 50
+- Baseline top-k: 5
+- Candidate top-k: 8 and 1
+- Cache threshold: 1.01
+
+The controlled candidate experiments use cloned collections
+containing the same 916 chunks.
+
+The expanded 19-document Batch B is evaluated separately
+for ingestion verification.
+
+Run the evaluation with EVAL_API pointing to the appropriate
+API endpoint. Set EVAL_SINGLE=1 for a single candidate run.
+
+The real-model regression thresholds are in eval/gate_real.yaml.
+The gate includes retrieval, citation validity, abstention,
+faithfulness and latency checks.
+
+The earlier hash/stub experiments are retained as preliminary
+evidence and are not treated as equivalent to the real-model runs.
+
+Concurrent ingestion and inference caused laptop performance
+issues, so these workloads were separated where possible.

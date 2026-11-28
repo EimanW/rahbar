@@ -1,0 +1,35 @@
+{
+  "passed": false,
+  "checks": [
+    {
+      "metric": "Recall@5",
+      "actual": 0.7361111111111112,
+      "threshold": 0.7161111111111111,
+      "passed": true
+    },
+    {
+      "metric": "Citation validity",
+      "actual": 1,
+      "threshold": 0.95,
+      "passed": true
+    },
+    {
+      "metric": "Abstention correctness",
+      "actual": 1,
+      "threshold": 1,
+      "passed": true
+    },
+    {
+      "metric": "Faithfulness",
+      "actual": 0.717391304347826,
+      "threshold": 0.8,
+      "passed": false
+    },
+    {
+      "metric": "Latency p95",
+      "actual": 66519.1679999989,
+      "threshold": 79823.00159999868,
+      "passed": true
+    }
+  ]
+}
