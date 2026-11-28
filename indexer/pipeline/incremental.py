@@ -1,5 +1,4 @@
-﻿import hashlib
-import json
+﻿import json
 import time
 
 from .embed import embed
